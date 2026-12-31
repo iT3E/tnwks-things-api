@@ -1,0 +1,13 @@
+# golangci-lint v2 (CI: build.yaml "lint", PRs only, new issues only).
+version: "2"
+linters:
+  default: standard
+  settings:
+    errcheck:
+      # A deferred rollback after Commit returns ErrTxClosed by design.
+      exclude-functions:
+        - (github.com/jackc/pgx/v5.Tx).Rollback
+  exclusions:
+    presets:
+      # Unchecked Close/Flush/print errors (pgx BatchResults.Close, rows).
+      - std-error-handling

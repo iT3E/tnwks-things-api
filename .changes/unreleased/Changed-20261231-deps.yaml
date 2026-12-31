@@ -1,0 +1,3 @@
+kind: Changed
+body: 'stripe-go 87.3.0, go-mail 0.8.2 and x/image 0.49.0; the module now needs Go 1.26.10'
+time: 2026-12-31T10:15:00.000000000Z

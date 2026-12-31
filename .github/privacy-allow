@@ -1,0 +1,5 @@
+# bin/privacy-check exceptions: git pathspec globs whose files and paths the
+# check skips. Keep this list name-free (globs, not names) and short. A single
+# line elsewhere can opt out with a trailing "privacy:allow" comment.
+#
+# No exceptions today: every file is checked in full.
