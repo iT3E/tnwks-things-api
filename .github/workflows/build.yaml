@@ -1,0 +1,46 @@
+---
+name: "Build"
+
+# Managed by Copier from https://github.com/iT3E/app-repo-template (see
+# .copier-answers.yml). The logic is in the reusable workflow it calls, from
+# https://github.com/iT3E/github-workflows. The template pins that release
+# (@<sha> # vX.Y.Z), and a template release moves it here as a
+# `copier update` PR.
+#
+# go: gofmt, go vet, golangci-lint (PRs, new issues only), go test -race.
+# image: Docker build on PRs; push :main and :sha-<short> from main;
+# push :<version> and :sha-<short> from a v* tag (release.yaml dispatches
+# this workflow on the tags it creates). Never :latest.
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions: {}
+
+# One run per ref. PR runs cancel each other; main and tag runs queue.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  go:
+    name: go
+    permissions:
+      contents: read
+    uses: iT3E/github-workflows/.github/workflows/go.yaml@2f8c252eac4847e664bee51fd11b5f56c3c50071 # v1.20.0
+
+  image:
+    name: image
+    needs: ["go"]
+    permissions:
+      contents: read
+      packages: write
+    uses: iT3E/github-workflows/.github/workflows/image.yaml@2f8c252eac4847e664bee51fd11b5f56c3c50071 # v1.20.0
+    with:
+      push-main: true
+      privacy-gate: tree
+    secrets:
+      PRIVACY_TERMS: ${{ secrets.PRIVACY_TERMS }}
