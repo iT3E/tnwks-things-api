@@ -3,6 +3,12 @@
 Notable changes to this repository, newest first. Each PR adds a Changie
 fragment under `.changes/unreleased/`; merging to `main` releases them.
 
+## v0.3.0 - 2027-01-01
+
+### Changed
+
+* stripe-go 87.3.0, go-mail 0.8.2 and x/image 0.49.0; the module now needs Go 1.26.10
+
 ## v0.2.6 - 2026-12-28
 
 ### Fixed
